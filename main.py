@@ -23,6 +23,11 @@ OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main() -> int:
+    # Guard the gate before writing: the entry is judged only when the
+    # text is 1 to 130 UTF-8 characters and not only white space.
+    if not 1 <= len(REVIEW) <= 130 or not REVIEW.strip():
+        print("review fails the 1-130 character gate", file=sys.stderr)
+        return 1
     # Create the output directory if it is missing, but never delete it:
     # the grader may run with a root-owned output dir inside a sticky
     # parent, where removing the directory itself fails with EPERM.
